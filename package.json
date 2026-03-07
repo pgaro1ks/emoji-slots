@@ -1,0 +1,23 @@
+{
+	"name": "emoji-slots",
+	"version": "1.0.0",
+	"description": "A simple browser-based slot machine game using emoji symbols",
+	"main": "src/index.js",
+	"scripts": {
+		"start": "npx serve .",
+		"lint": "eslint src/",
+		"build": "cp index.html src/game.js src/styles.css dist/"
+	},
+	"keywords": [
+		"game",
+		"slots",
+		"emoji",
+		"browser"
+	],
+	"author": "",
+	"license": "MIT",
+	"devDependencies": {
+		"eslint": "^8.56.0",
+		"serve": "^14.2.0"
+	}
+}

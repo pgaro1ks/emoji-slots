@@ -1,0 +1,134 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.game-container {
+	background: linear-gradient(145deg, #2d2d44 0%, #1f1f2e 100%);
+	border-radius: 20px;
+	padding: 40px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+	text-align: center;
+	transition: transform 0.3s ease;
+}
+
+.game-container.celebrating {
+	animation: celebrate 0.5s ease-in-out 3;
+}
+
+@keyframes celebrate {
+	0%, 100% { transform: scale(1) rotate(0deg); }
+	25% { transform: scale(1.02) rotate(-2deg); }
+	75% { transform: scale(1.02) rotate(2deg); }
+}
+
+h1 {
+	color: #ffd700;
+	font-size: 2.5rem;
+	margin-bottom: 20px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.balance-display {
+	color: #fff;
+	font-size: 1.5rem;
+	margin-bottom: 30px;
+}
+
+#balance {
+	color: #ffd700;
+	font-weight: bold;
+}
+
+.slot-machine {
+	background: linear-gradient(180deg, #3d3d5c 0%, #2a2a3d 100%);
+	border-radius: 15px;
+	padding: 30px;
+	margin-bottom: 20px;
+	border: 4px solid #ffd700;
+}
+
+.reels {
+	display: flex;
+	gap: 15px;
+	justify-content: center;
+}
+
+.reel {
+	width: 100px;
+	height: 100px;
+	background: linear-gradient(180deg, #fff 0%, #e0e0e0 100%);
+	border-radius: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 4rem;
+	box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+	transition: transform 0.1s ease;
+}
+
+.reel.spinning {
+	animation: reelSpin 0.1s linear infinite;
+}
+
+@keyframes reelSpin {
+	0% { transform: translateY(-5px); }
+	50% { transform: translateY(5px); }
+	100% { transform: translateY(-5px); }
+}
+
+.message {
+	color: #ccc;
+	font-size: 1.2rem;
+	margin-bottom: 20px;
+	height: 30px;
+	transition: color 0.3s ease;
+}
+
+.message.win {
+	color: #ffd700;
+	animation: pulse 0.5s ease-in-out 3;
+}
+
+@keyframes pulse {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.1); }
+}
+
+.spin-button {
+	background: linear-gradient(180deg, #ff6b6b 0%, #c0392b 100%);
+	color: #fff;
+	border: none;
+	padding: 15px 50px;
+	font-size: 1.3rem;
+	font-weight: bold;
+	border-radius: 50px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 6px 20px rgba(192, 57, 43, 0.4);
+}
+
+.spin-button:hover:not(:disabled) {
+	transform: translateY(-3px);
+	box-shadow: 0 10px 30px rgba(192, 57, 43, 0.5);
+}
+
+.spin-button:active:not(:disabled) {
+	transform: translateY(0);
+}
+
+.spin-button:disabled {
+	background: linear-gradient(180deg, #666 0%, #444 100%);
+	cursor: not-allowed;
+	box-shadow: none;
+}

@@ -1,104 +1,166 @@
-const EMOJIS = ['🍎', '🍋', '🍒', '🍇', '🍊', '⭐', '💎', '🔔'];
+// Emoji Slots Game
+
+const EMOJIS = ['🍒', '🍋', '🍊', '🍇', '🔔', '⭐', '💎', '7️⃣'];
+const INITIAL_COINS = 100;
 const SPIN_COST = 10;
-const THREE_MATCH_WIN = 50;
-const TWO_MATCH_WIN = 20;
-const SPIN_DURATION = 2000;
-const SPIN_INTERVAL = 100;
 
-class EmojiSlots {
-	constructor() {
-		this.balance = 100;
-		this.isSpinning = false;
-		this.reels = [
-			document.getElementById('reel1'),
-			document.getElementById('reel2'),
-			document.getElementById('reel3')
-		];
-		this.balanceDisplay = document.getElementById('balance');
-		this.messageDisplay = document.getElementById('message');
-		this.spinButton = document.getElementById('spinBtn');
-		this.spinButton.addEventListener('click', () => this.spin());
-	}
+const WINNING_COMBINATIONS = {
+    '💎💎💎': 100,
+    '7️⃣7️⃣7️⃣': 77,
+    '⭐⭐⭐': 50,
+    '🔔🔔🔔': 30,
+    '🍇🍇🍇': 20,
+    '🍊🍊🍊': 15,
+    '🍋🍋🍋': 12,
+    '🍒🍒🍒': 10,
+};
 
-	getRandomEmoji() {
-		return EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
-	}
-
-	updateBalance(amount) {
-		this.balance += amount;
-		this.balanceDisplay.textContent = this.balance;
-	}
-
-	showMessage(text, isWin = false) {
-		this.messageDisplay.textContent = text;
-		this.messageDisplay.className = 'message' + (isWin ? ' win' : '');
-	}
-
-	checkWin(results) {
-		if (results[0] === results[1] && results[1] === results[2]) {
-			return { type: 'three', amount: THREE_MATCH_WIN };
-		}
-		if (results[0] === results[1] || results[1] === results[2] || results[0] === results[2]) {
-			return { type: 'two', amount: TWO_MATCH_WIN };
-		}
-		return null;
-	}
-
-	playCelebration() {
-		const container = document.querySelector('.game-container');
-		container.classList.add('celebrating');
-		setTimeout(() => container.classList.remove('celebrating'), 1500);
-	}
-
-	async spin() {
-		if (this.isSpinning) return;
-		if (this.balance < SPIN_COST) {
-			this.showMessage('Not enough coins! Game Over 😢');
-			return;
-		}
-
-		this.isSpinning = true;
-		this.spinButton.disabled = true;
-		this.updateBalance(-SPIN_COST);
-		this.showMessage('Spinning...');
-
-		const finalResults = [this.getRandomEmoji(), this.getRandomEmoji(), this.getRandomEmoji()];
-
-		const spinPromises = this.reels.map((reel, index) => {
-			return new Promise((resolve) => {
-				const stopTime = SPIN_DURATION + (index * 300);
-				const interval = setInterval(() => {
-					reel.textContent = this.getRandomEmoji();
-					reel.classList.add('spinning');
-				}, SPIN_INTERVAL);
-
-				setTimeout(() => {
-					clearInterval(interval);
-					reel.textContent = finalResults[index];
-					reel.classList.remove('spinning');
-					resolve();
-				}, stopTime);
-			});
-		});
-
-		await Promise.all(spinPromises);
-
-		const win = this.checkWin(finalResults);
-		if (win) {
-			this.updateBalance(win.amount);
-			this.playCelebration();
-			if (win.type === 'three') {
-				this.showMessage(`🎉 JACKPOT! +${win.amount} coins! 🎉`, true);
-			} else {
-				this.showMessage(`✨ Nice! +${win.amount} coins! ✨`, true);
-			}
-		} else {
-			this.showMessage('No match. Try again!');
-		}
-
-		this.isSpinning = false;
-		this.spinButton.disabled = false;
-	}
+class SlotMachine {
+    constructor() {
+        this.coins = INITIAL_COINS;
+        this.reels = ['❓', '❓', '❓'];
+        this.isSpinning = false;
+        
+        this.initializeDOM();
+        this.bindEvents();
+        this.updateDisplay();
+    }
+    
+    initializeDOM() {
+        this.reelElements = [
+            document.getElementById('reel1'),
+            document.getElementById('reel2'),
+            document.getElementById('reel3')
+        ];
+        this.coinDisplay = document.getElementById('coin-count');
+        this.spinButton = document.getElementById('spin-btn');
+        this.messageDisplay = document.getElementById('message');
+    }
+    
+    bindEvents() {
+        this.spinButton.addEventListener('click', () => this.spin());
+    }
+    
+    getRandomEmoji() {
+        const index = Math.floor(Math.random() * EMOJIS.length);
+        return EMOJIS[index];
+    }
+    
+    async spin() {
+        if (this.isSpinning) return;
+        
+        // Fix: Check for sufficient balance before spinning
+        if (this.coins < SPIN_COST) {
+            this.showMessage('Not enough coins! Game over.', 'error');
+            return;
+        }
+        
+        this.isSpinning = true;
+        this.coins -= SPIN_COST;
+        this.updateDisplay();
+        this.clearMessage();
+        this.spinButton.disabled = true;
+        
+        // Animate reels
+        await this.animateReels();
+        
+        // Set final values
+        this.reels = [
+            this.getRandomEmoji(),
+            this.getRandomEmoji(),
+            this.getRandomEmoji()
+        ];
+        
+        this.updateReelDisplay();
+        
+        // Check for wins
+        const winAmount = this.checkWin();
+        if (winAmount > 0) {
+            this.coins += winAmount;
+            this.showMessage(`🎉 You won ${winAmount} coins!`, 'win');
+            this.celebrateWin();
+        } else {
+            // Fix: Only show "Try again" if player can still play
+            if (this.coins >= SPIN_COST) {
+                this.showMessage('No win this time. Try again!', 'info');
+            } else {
+                this.showMessage('No coins left! Refresh to play again.', 'error');
+            }
+        }
+        
+        this.updateDisplay();
+        this.isSpinning = false;
+        // Fix: Only re-enable button if player has enough coins
+        this.spinButton.disabled = this.coins < SPIN_COST;
+    }
+    
+    async animateReels() {
+        const spins = 10;
+        const delay = 100;
+        
+        for (let i = 0; i < spins; i++) {
+            this.reelElements.forEach(reel => {
+                reel.textContent = this.getRandomEmoji();
+                reel.classList.add('spinning');
+            });
+            await this.sleep(delay);
+        }
+        
+        this.reelElements.forEach(reel => {
+            reel.classList.remove('spinning');
+        });
+    }
+    
+    sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+    
+    checkWin() {
+        const combination = this.reels.join('');
+        
+        // Check for exact matches
+        if (WINNING_COMBINATIONS[combination]) {
+            return WINNING_COMBINATIONS[combination];
+        }
+        
+        // Fix: Correct two-of-a-kind detection (check all positions)
+        const [r1, r2, r3] = this.reels;
+        if (r1 === r2 || r2 === r3 || r1 === r3) {
+            return 2; // Small win for any two matching
+        }
+        
+        return 0;
+    }
+    
+    updateDisplay() {
+        this.coinDisplay.textContent = this.coins;
+    }
+    
+    updateReelDisplay() {
+        this.reels.forEach((emoji, index) => {
+            this.reelElements[index].textContent = emoji;
+        });
+    }
+    
+    showMessage(text, type) {
+        this.messageDisplay.textContent = text;
+        this.messageDisplay.className = `message ${type}`;
+    }
+    
+    clearMessage() {
+        this.messageDisplay.textContent = '';
+        this.messageDisplay.className = 'message';
+    }
+    
+    celebrateWin() {
+        this.reelElements.forEach(reel => {
+            reel.classList.add('winner');
+            setTimeout(() => reel.classList.remove('winner'), 1000);
+        });
+    }
 }
 
-const game = new EmojiSlots();
+// Initialize game when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    window.game = new SlotMachine();
+});

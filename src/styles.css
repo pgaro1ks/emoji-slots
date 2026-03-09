@@ -1,4 +1,4 @@
-/* Emoji Slots - Styles */
+/* Emoji Slots Styles */
 
 * {
     margin: 0;
@@ -17,103 +17,99 @@ body {
 }
 
 .game-container {
-    background: linear-gradient(180deg, #2d2d44 0%, #1f1f2e 100%);
-    border-radius: 20px;
-    padding: 40px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     text-align: center;
-    max-width: 500px;
-    width: 90%;
+    padding: 2rem;
 }
 
 h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
 }
 
-.subtitle {
-    color: #888;
-    margin-bottom: 30px;
-}
-
-.coin-display {
-    background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
-    color: #1a1a2e;
-    padding: 10px 25px;
-    border-radius: 25px;
-    font-size: 1.3rem;
-    font-weight: bold;
+.balance-display {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem 2rem;
+    border-radius: 10px;
     display: inline-block;
-    margin-bottom: 30px;
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+#balance {
+    color: #ffd700;
+    font-weight: bold;
 }
 
 .slot-machine {
-    background: #1a1a2e;
-    border-radius: 15px;
-    padding: 30px;
-    margin-bottom: 25px;
-    border: 3px solid #3d3d5c;
+    background: linear-gradient(145deg, #2d2d44 0%, #1a1a2e 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slot-machine.winner {
+    animation: pulse 0.5s ease-in-out 3;
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.6);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
 }
 
 .reels {
     display: flex;
     justify-content: center;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .reel {
     width: 100px;
     height: 100px;
-    background: linear-gradient(180deg, #fff 0%, #e0e0e0 100%);
-    border-radius: 10px;
+    background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%);
+    border-radius: 15px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 3.5rem;
-    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-size: 4rem;
+    box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.2),
+                0 5px 15px rgba(0, 0, 0, 0.3);
     transition: transform 0.1s ease;
 }
 
 .reel.spinning {
-    animation: shake 0.1s ease-in-out;
+    animation: spin 0.1s linear infinite;
 }
 
-.reel.winner {
-    animation: pulse 0.3s ease-in-out 3;
-    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
-}
-
-@keyframes shake {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-}
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
+@keyframes spin {
+    0% { transform: translateY(-5px); }
+    50% { transform: translateY(5px); }
+    100% { transform: translateY(-5px); }
 }
 
 #spin-btn {
-    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
-    color: white;
+    background: linear-gradient(145deg, #ffd700 0%, #ffb700 100%);
     border: none;
-    padding: 18px 60px;
-    font-size: 1.4rem;
+    color: #1a1a2e;
+    font-size: 1.5rem;
     font-weight: bold;
+    padding: 1rem 3rem;
     border-radius: 50px;
     cursor: pointer;
     transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
     text-transform: uppercase;
     letter-spacing: 2px;
-    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
 }
 
 #spin-btn:hover:not(:disabled) {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(231, 76, 60, 0.5);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
 }
 
 #spin-btn:active:not(:disabled) {
@@ -121,38 +117,90 @@ h1 {
 }
 
 #spin-btn:disabled {
-    background: linear-gradient(135deg, #666 0%, #444 100%);
+    background: linear-gradient(145deg, #666 0%, #444 100%);
     cursor: not-allowed;
     box-shadow: none;
     opacity: 0.7;
 }
 
 .message {
-    min-height: 30px;
-    font-size: 1.2rem;
-    margin-top: 20px;
-    padding: 10px;
-    border-radius: 8px;
+    font-size: 1.5rem;
+    min-height: 2rem;
+    margin-top: 1rem;
+    font-weight: bold;
     transition: all 0.3s ease;
 }
 
 .message.win {
-    color: #2ecc71;
-    background: rgba(46, 204, 113, 0.1);
-    animation: celebrate 0.5s ease;
+    color: #4ade80;
+    text-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+    animation: bounce 0.5s ease;
 }
 
-.message.error {
-    color: #e74c3c;
-    background: rgba(231, 76, 60, 0.1);
+.message.lose {
+    color: #f87171;
 }
 
-.message.info {
+.message.close {
+    color: #fbbf24;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Confetti */
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .reel {
+        width: 70px;
+        height: 70px;
+        font-size: 2.5rem;
+    }
+    
+    #spin-btn {
+        font-size: 1.2rem;
+        padding: 0.8rem 2rem;
+    }
+}
+
+.spin-cost {
+    font-size: 0.9rem;
     color: #888;
-}
-
-@keyframes celebrate {
-    0%, 100% { transform: scale(1); }
-    25% { transform: scale(1.05); }
-    75% { transform: scale(1.02); }
+    margin-top: 0.5rem;
 }

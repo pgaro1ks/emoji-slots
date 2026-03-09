@@ -1,27 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Emoji Slots</title>
-	<link rel="stylesheet" href="src/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 Emoji Slots</title>
+    <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-	<div class="game-container">
-		<h1>🎰 Emoji Slots 🎰</h1>
-		<div class="balance-display">
-			<span>Coins: </span><span id="balance">100</span> 🪙
-		</div>
-		<div class="slot-machine">
-			<div class="reels">
-				<div class="reel" id="reel1">❓</div>
-				<div class="reel" id="reel2">❓</div>
-				<div class="reel" id="reel3">❓</div>
-			</div>
-		</div>
-		<div class="message" id="message">Press SPIN to play!</div>
-		<button class="spin-button" id="spinBtn">SPIN (10 🪙)</button>
-	</div>
-	<script type="module" src="src/game.js"></script>
+    <div class="game-container">
+        <h1>🎰 Emoji Slots 🎰</h1>
+        
+        <div class="balance-display">
+            💰 Balance: <span id="balance">100</span> coins
+        </div>
+        
+        <div class="slot-machine">
+            <div class="reels">
+                <div class="reel" id="reel1">❓</div>
+                <div class="reel" id="reel2">❓</div>
+                <div class="reel" id="reel3">❓</div>
+            </div>
+            
+            <button id="spin-btn">🎲 Spin!</button>
+            <div class="spin-cost">Cost: 10 coins per spin</div>
+        </div>
+        
+        <div id="message" class="message"></div>
+        
+        <div id="confetti"></div>
+    </div>
+    
+    <script src="src/game.js"></script>
 </body>
 </html>
